@@ -1,4 +1,4 @@
-import CurrentlyWatchingTable from "@/components/CurrentlyWatchingTable";
+import CurrentlyWatchingTable from "@/features/currently-watching/CurrentlyWatchingTable";
 import { Suspense } from "react";
 
 export default function Home() {

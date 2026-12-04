@@ -13,7 +13,7 @@ interface FormSelectProps {
   placeholder: string;
   value: string;
   onValueChange: (value: string) => void;
-  options: { label: string; value: string }[];
+  options: string[];
 }
 
 function FormSelect({
@@ -26,19 +26,21 @@ function FormSelect({
 }: FormSelectProps) {
   return (
     <div className="grid gap-3">
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id} className="capitalize">
+        {label}
+      </Label>
       <Select
         value={value}
         onValueChange={(value) => onValueChange(value ?? "")}
       >
         <SelectTrigger id={id}>
-          <SelectValue placeholder={placeholder} />
+          <SelectValue placeholder={placeholder} className="capitalize" />
         </SelectTrigger>
 
         <SelectContent alignItemWithTrigger={false}>
           {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
+            <SelectItem key={option} value={option} className="capitalize">
+              {option}
             </SelectItem>
           ))}
         </SelectContent>

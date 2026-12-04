@@ -17,26 +17,11 @@ import { useRouter } from "next/navigation";
 import FormInput from "./ui/FormInput";
 import FormSelect from "./ui/FormSelect";
 
-const releaseStatusOptions = [
-  { label: "Airing", value: "Airing" },
-  { label: "Ongoing", value: "Ongoing" },
-  { label: "Ended", value: "Ended" },
-  { label: "Canceled", value: "Canceled" },
-];
+const releaseStatusOptions = ["airing", "ongoing", "ended", "canceled"];
 
-const typeOptions = [
-  { label: "Anime", value: "Anime" },
-  { label: "Animation", value: "Animation" },
-  { label: "Series", value: "Series" },
-  { label: "KDrama", value: "KDrama" },
-  { label: "Donghua", value: "Donghua" },
-];
+const typeOptions = ["anime", "animation", "series", "k-drama", "donghua"];
 
-const downloadedOptions = [
-  { label: "Yes", value: "Yes" },
-  { label: "Partially", value: "Partially" },
-  { label: "No", value: "No" },
-];
+const downloadedOptions = ["yes", "partially", "no"];
 
 function AddSeries() {
   const router = useRouter();
@@ -46,12 +31,12 @@ function AddSeries() {
   const [error, setError] = useState("");
   const [releaseStatus, setReleaseStatus] = useState("");
   const [type, setType] = useState("");
-  const [downloaded, setDownloaded] = useState("No");
+  const [downloaded, setDownloaded] = useState("no");
 
   function resetForm() {
     setReleaseStatus("");
     setType("");
-    setDownloaded("No");
+    setDownloaded("no");
     setError("");
   }
 
@@ -68,8 +53,8 @@ function AddSeries() {
 
     const missingFields: string[] = [];
 
-    if (!releaseStatus) missingFields.push("Release Status");
-    if (!type) missingFields.push("Type");
+    if (!releaseStatus) missingFields.push("release status");
+    if (!type) missingFields.push("type");
 
     if (missingFields.length > 0) {
       setError(`Please select: ${missingFields.join(", ")}.`);
@@ -127,7 +112,7 @@ function AddSeries() {
         if (!value) resetForm();
       }}
     >
-      <SheetTrigger render={<Button>Add New Series</Button>} />
+      <SheetTrigger render={<Button>Add new Series</Button>} />
 
       <SheetContent className="overflow-y-auto">
         <SheetHeader>
@@ -202,7 +187,7 @@ function AddSeries() {
             />
 
             {error && (
-              <p className="text-destructive text-sm" role="alert">
+              <p className="text-destructive text-sm capitalize" role="alert">
                 {error}
               </p>
             )}

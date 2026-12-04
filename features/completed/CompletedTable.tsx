@@ -1,12 +1,14 @@
-import { Button } from "@/components/ui/button";
+import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import { Button } from "../../components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Progress } from "@/components/ui/progress";
+} from "../../components/ui/dropdown-menu";
+
+import SeriesTypeBadge from "../../components/ui/SeriesTypeBadge";
 import {
   Table,
   TableBody,
@@ -14,22 +16,14 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { getCurrentlyWatchingSeries } from "@/lib/queries/series";
-import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
-import { io } from "next/cache";
-import SeriesName from "./ui/SeriesName";
-import SeriesType from "./ui/SeriesType";
-import StatusBadge from "./ui/StatusBadge";
+} from "../../components/ui/table";
+import { CompletedSeries } from "@/types";
 
-async function CurrentlyWatchingTable() {
-  await io();
-  const series = await getCurrentlyWatchingSeries();
+interface CompletedTableProps {
+  series: CompletedSeries[];
+}
 
-  if (series.length === 0) {
-    return <p>There is no series to display.</p>;
-  }
-
+function CompletedTable({ series }: CompletedTableProps) {
   return (
     <div className="w-full overflow-x-auto rounded-md border">
       <Table className="min-w-350">
@@ -38,15 +32,10 @@ async function CurrentlyWatchingTable() {
             <TableHead className="w-14 text-center">#</TableHead>
             <TableHead className="min-w-56">Series Name</TableHead>
             <TableHead className="text-center">Total Episodes</TableHead>
-            <TableHead className="text-center">Watched</TableHead>
-            <TableHead className="text-center">Remaining</TableHead>
-            <TableHead className="text-center">Release Status</TableHead>
             <TableHead className="text-center">Episode Duration</TableHead>
-            <TableHead className="text-center">Remaining Minutes</TableHead>
             <TableHead className="text-center">Type</TableHead>
             <TableHead className="min-w-52">Genres</TableHead>
-            <TableHead className="min-w-36">Progress</TableHead>
-            <TableHead className="min-w-40">Description</TableHead>
+            <TableHead className="text-center">Watched Time</TableHead>
             <TableHead className="text-center">Actions</TableHead>
           </TableRow>
         </TableHeader>
@@ -58,9 +47,7 @@ async function CurrentlyWatchingTable() {
                 {index + 1}
               </TableCell>
 
-              <TableCell>
-                <SeriesName downloaded={item.downloaded} name={item.name} />
-              </TableCell>
+              <TableCell className="font-medium">{item.name}</TableCell>
 
               <TableCell
                 className="text-center tabular-nums"
@@ -71,53 +58,21 @@ async function CurrentlyWatchingTable() {
 
               <TableCell
                 className="text-center tabular-nums"
-                title="Watched Episodes"
-              >
-                {item.watched_episodes}
-              </TableCell>
-
-              <TableCell
-                className="text-center tabular-nums"
-                title="Remaining Episodes"
-              >
-                {item.remaining}
-              </TableCell>
-
-              <TableCell className="text-center">
-                <StatusBadge status={item.release_status} />
-              </TableCell>
-
-              <TableCell
-                className="text-center tabular-nums"
                 title="Episode Duration"
               >
                 {item.episode_duration} min
               </TableCell>
 
-              <TableCell
-                className="text-center tabular-nums"
-                title="Remaining Minutes"
-              >
-                {item.minutes} min
-              </TableCell>
-
               <TableCell className="text-center">
-                <SeriesType type={item.type} />
+                <SeriesTypeBadge type={item.type} />
               </TableCell>
-
               <TableCell>{item.genres}</TableCell>
 
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  <Progress value={item.progress} className="w-20" />
-                  <span className="text-muted-foreground text-xs tabular-nums">
-                    {item.progress}%
-                  </span>
-                </div>
-              </TableCell>
-
-              <TableCell className="text-muted-foreground">
-                {item.description || "—"}
+              <TableCell
+                className="text-center tabular-nums"
+                title="Watched Time"
+              >
+                {item.watched_time}
               </TableCell>
 
               <TableCell>
@@ -151,4 +106,4 @@ async function CurrentlyWatchingTable() {
   );
 }
 
-export default CurrentlyWatchingTable;
+export default CompletedTable;

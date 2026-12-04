@@ -16,8 +16,8 @@ export async function getCurrentlyWatchingSeries() {
     .filter(
       (item) =>
         !(
-          (item.release_status === "Ended" ||
-            item.release_status === "Canceled") &&
+          (item.release_status === "ended" ||
+            item.release_status === "canceled") &&
           item.watched_episodes === item.total_episodes
         ),
     )
@@ -45,7 +45,7 @@ export async function getCompletedSeries() {
     .select(
       "id, name, total_episodes, watched_episodes, episode_duration, type, genres",
     )
-    .in("release_status", ["Ended", "Canceled"])
+    .in("release_status", ["ended", "canceled"])
     .order("finished_date", { ascending: true });
 
   if (error) throw error;
@@ -61,6 +61,7 @@ export async function getCompletedSeries() {
       return {
         ...item,
         watched_time: watchedTime,
+        watched_time_minutes: totalMinutesWatched,
       };
     });
 }
