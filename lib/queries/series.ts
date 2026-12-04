@@ -16,7 +16,7 @@ export async function getCurrentlyWatchingSeries() {
     .filter(
       (item) =>
         !(
-          item.release_status === "completed" &&
+          item.release_status === "Ended" &&
           item.watched_episodes === item.total_episodes
         ),
     )
@@ -32,6 +32,34 @@ export async function getCurrentlyWatchingSeries() {
         remaining,
         minutes: remaining * item.episode_duration,
         progress,
+      };
+    });
+}
+
+export async function getCompletedSeries() {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("series")
+    .select(
+      "id, name, total_episodes, watched_episodes, episode_duration, type, genres",
+    )
+    .eq("release_status", "Ended")
+    .order("finished_date", { ascending: true });
+
+  if (error) throw error;
+
+  return (data ?? [])
+    .filter((item) => item.total_episodes === item.watched_episodes)
+    .map((item) => {
+      const totalMinutesWatched = item.watched_episodes * item.episode_duration;
+      const hours = Math.floor(totalMinutesWatched / 60);
+      const minutes = totalMinutesWatched % 60;
+      const watchedTime = minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
+
+      return {
+        ...item,
+        watched_time: watchedTime,
       };
     });
 }

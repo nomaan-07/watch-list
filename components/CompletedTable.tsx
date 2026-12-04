@@ -1,3 +1,4 @@
+import { getCompletedSeries } from "@/lib/queries/series";
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { Button } from "./ui/button";
 import {
@@ -16,123 +17,13 @@ import {
   TableHeader,
   TableRow,
 } from "./ui/table";
+import { io } from "next/cache";
 
-const series = [
-  {
-    name: "Redo of Healer",
-    episodes: 12,
-    duration: 24,
-    watchedTime: "1h 36m",
-    genres: "Anime, Adventure, Fantasy",
-    type: "Anime",
-  },
-  {
-    name: "Dying for Sex",
-    episodes: 8,
-    duration: 32,
-    watchedTime: "32m",
-    genres: "Drama, Comedy, Romance",
-    type: "Anime",
-  },
-  {
-    name: "The Case Study of Vanitas",
-    episodes: 24,
-    duration: 24,
-    watchedTime: "8h",
-    genres: "Anime, Fantasy, Sci-Fi",
-    type: "Anime",
-  },
-  {
-    name: "Extraordinary Attorney Woo",
-    episodes: 16,
-    duration: 70,
-    watchedTime: "14h",
-    genres: "Donghua, Romance, Comedy",
-    type: "Anime",
-  },
-  {
-    name: "Hell's Paradise",
-    episodes: 25,
-    duration: 24,
-    watchedTime: "5h 12m",
-    genres: "Anime, Fantasy",
-    type: "Anime",
-  },
-  {
-    name: "Noragami",
-    episodes: 25,
-    duration: 24,
-    watchedTime: "4h 48m",
-    genres: "Anime, Comedy, Fantasy",
-    type: "Anime",
-  },
-  {
-    name: "Genie, Make a Wish",
-    episodes: 13,
-    duration: 59,
-    watchedTime: "6h 53m",
-    genres: "Fantasy, Drama, Comedy, Romance",
-    type: "Anime",
-  },
-  {
-    name: "All of Us Are Dead",
-    episodes: 12,
-    duration: 61,
-    watchedTime: "7h 7m",
-    genres: "Horror, Thriller",
-    type: "Anime",
-  },
-  {
-    name: "Goblin",
-    episodes: 16,
-    duration: 77,
-    watchedTime: "14h 7m",
-    genres: "Fantasy, Drama, Comedy, Romance",
-    type: "Anime",
-  },
-  {
-    name: "Poong, the Joseon Psychiatrist",
-    episodes: 22,
-    duration: 67,
-    watchedTime: "17h 52m",
-    genres: "Drama, Comedy, Historical",
-    type: "Anime",
-  },
-  {
-    name: "Not Others",
-    episodes: 12,
-    duration: 60,
-    watchedTime: "5h",
-    genres: "Drama, Comedy",
-    type: "Series",
-  },
-  {
-    name: "Carnival Row",
-    episodes: 18,
-    duration: 55,
-    watchedTime: "9h 10m",
-    genres: "Mystery, Thriller",
-    type: "Animation",
-  },
-  {
-    name: "Assassination Classroom",
-    episodes: 47,
-    duration: 23,
-    watchedTime: "10h 21m",
-    genres: "Anime, Comedy, Action",
-    type: "Donghua",
-  },
-  {
-    name: "Secret Royal Inspector & Joy",
-    episodes: 16,
-    duration: 61,
-    watchedTime: "7h 7m",
-    genres: "Drama, Comedy, Romance",
-    type: "KDrama",
-  },
-] as const;
+async function CompletedTable() {
+  await io();
 
-function CompletedTable() {
+  const series = await getCompletedSeries();
+
   return (
     <div className="w-full overflow-x-auto rounded-md border">
       <Table className="min-w-350">
@@ -162,14 +53,14 @@ function CompletedTable() {
                 className="text-center tabular-nums"
                 title="Total Episodes"
               >
-                {item.episodes}
+                {item.total_episodes}
               </TableCell>
 
               <TableCell
                 className="text-center tabular-nums"
                 title="Episode Duration"
               >
-                {item.duration} min
+                {item.episode_duration} min
               </TableCell>
 
               <TableCell className="text-center">
@@ -181,7 +72,7 @@ function CompletedTable() {
                 className="text-center tabular-nums"
                 title="Watched Time"
               >
-                {item.watchedTime}
+                {item.watched_time}
               </TableCell>
 
               <TableCell>

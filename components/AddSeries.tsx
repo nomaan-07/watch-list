@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { addSeries } from "@/lib/actions/series";
+import { useRouter } from "next/navigation";
 import FormInput from "./ui/FormInput";
 import FormSelect from "./ui/FormSelect";
 
@@ -37,10 +38,11 @@ const downloadedOptions = [
 ];
 
 function AddSeries() {
+  const router = useRouter();
+
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
   const [releaseStatus, setReleaseStatus] = useState("");
   const [type, setType] = useState("");
   const [downloaded, setDownloaded] = useState("No");
@@ -104,7 +106,7 @@ function AddSeries() {
         downloaded,
         finished_date: (formData.get("finished_date") as string) || null,
       });
-
+      router.refresh();
       form.reset();
       resetForm();
       setOpen(false);
