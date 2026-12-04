@@ -24,30 +24,39 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleLogin(event: React.FormEvent<HTMLFormElement>) {
+  async function handleLogin(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    const form = event.currentTarget;
 
     setLoading(true);
     setError(null);
 
-    const formData = new FormData(event.currentTarget);
+    try {
+      const formData = new FormData(form);
 
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
+      const email = formData.get("email") as string;
+      const password = formData.get("password") as string;
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    if (error) {
-      setError("Invalid email or password.");
+      if (error) {
+        setError("Invalid email or password.");
+        return;
+      }
+
+      form.reset();
+
+      router.replace("/");
+      router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    router.replace("/");
-    router.refresh();
   }
 
   return (

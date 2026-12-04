@@ -1,6 +1,7 @@
 import AddSeries from "./AddSeries";
 import NavLink from "./NavLink";
 import Logo from "./ui/Logo";
+import LogoutButton from "./ui/LogoutButton";
 
 function Header() {
   return (
@@ -12,7 +13,10 @@ function Header() {
           <NavLink type="completed" />
         </nav>
 
-        <AddSeries />
+        <div className="flex items-center gap-2">
+          <AddSeries />
+          <LogoutButton />
+        </div>
       </div>
     </header>
   );

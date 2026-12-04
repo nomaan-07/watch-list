@@ -35,7 +35,39 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+
+  const claims = data?.claims;
+
+  const isLoginPage = request.nextUrl.pathname === "/login";
+
+  // Redirect unauthenticated users to login
+  if (!claims && !isLoginPage) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+
+    const redirectResponse = NextResponse.redirect(url);
+
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie);
+    });
+
+    return redirectResponse;
+  }
+
+  // Redirect authenticated users away from login
+  if (claims && isLoginPage) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+
+    const redirectResponse = NextResponse.redirect(url);
+
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      redirectResponse.cookies.set(cookie);
+    });
+
+    return redirectResponse;
+  }
 
   return supabaseResponse;
 }
