@@ -1,7 +1,7 @@
 const types = {
   Anime: "text-purple-700",
   Animation: "text-amber-600",
-  Series: "text-blue-700",
+  Series: "text-blue-500",
   KDrama: "text-red-700",
   Donghua: "text-emerald-600",
 };
