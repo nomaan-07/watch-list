@@ -7,6 +7,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import SeriesType from "./ui/SeriesType";
 import {
   Table,
   TableBody,
@@ -23,6 +24,7 @@ const series = [
     duration: 24,
     watchedTime: "1h 36m",
     genres: "Anime, Adventure, Fantasy",
+    type: "Anime",
   },
   {
     name: "Dying for Sex",
@@ -30,6 +32,7 @@ const series = [
     duration: 32,
     watchedTime: "32m",
     genres: "Drama, Comedy, Romance",
+    type: "Anime",
   },
   {
     name: "The Case Study of Vanitas",
@@ -37,6 +40,7 @@ const series = [
     duration: 24,
     watchedTime: "8h",
     genres: "Anime, Fantasy, Sci-Fi",
+    type: "Anime",
   },
   {
     name: "Extraordinary Attorney Woo",
@@ -44,6 +48,7 @@ const series = [
     duration: 70,
     watchedTime: "14h",
     genres: "Donghua, Romance, Comedy",
+    type: "Anime",
   },
   {
     name: "Hell's Paradise",
@@ -51,6 +56,7 @@ const series = [
     duration: 24,
     watchedTime: "5h 12m",
     genres: "Anime, Fantasy",
+    type: "Anime",
   },
   {
     name: "Noragami",
@@ -58,6 +64,7 @@ const series = [
     duration: 24,
     watchedTime: "4h 48m",
     genres: "Anime, Comedy, Fantasy",
+    type: "Anime",
   },
   {
     name: "Genie, Make a Wish",
@@ -65,6 +72,7 @@ const series = [
     duration: 59,
     watchedTime: "6h 53m",
     genres: "Fantasy, Drama, Comedy, Romance",
+    type: "Anime",
   },
   {
     name: "All of Us Are Dead",
@@ -72,6 +80,7 @@ const series = [
     duration: 61,
     watchedTime: "7h 7m",
     genres: "Horror, Thriller",
+    type: "Anime",
   },
   {
     name: "Goblin",
@@ -79,6 +88,7 @@ const series = [
     duration: 77,
     watchedTime: "14h 7m",
     genres: "Fantasy, Drama, Comedy, Romance",
+    type: "Anime",
   },
   {
     name: "Poong, the Joseon Psychiatrist",
@@ -86,6 +96,7 @@ const series = [
     duration: 67,
     watchedTime: "17h 52m",
     genres: "Drama, Comedy, Historical",
+    type: "Anime",
   },
   {
     name: "Not Others",
@@ -93,6 +104,7 @@ const series = [
     duration: 60,
     watchedTime: "5h",
     genres: "Drama, Comedy",
+    type: "Series",
   },
   {
     name: "Carnival Row",
@@ -100,6 +112,7 @@ const series = [
     duration: 55,
     watchedTime: "9h 10m",
     genres: "Mystery, Thriller",
+    type: "Animation",
   },
   {
     name: "Assassination Classroom",
@@ -107,6 +120,7 @@ const series = [
     duration: 23,
     watchedTime: "10h 21m",
     genres: "Anime, Comedy, Action",
+    type: "Donghua",
   },
   {
     name: "Secret Royal Inspector & Joy",
@@ -114,8 +128,9 @@ const series = [
     duration: 61,
     watchedTime: "7h 7m",
     genres: "Drama, Comedy, Romance",
+    type: "KDrama",
   },
-];
+] as const;
 
 function CompletedTable() {
   return (
@@ -127,6 +142,7 @@ function CompletedTable() {
             <TableHead className="min-w-56">Series Name</TableHead>
             <TableHead className="text-center">Total Episodes</TableHead>
             <TableHead className="text-center">Episode Duration</TableHead>
+            <TableHead className="text-center">Type</TableHead>
             <TableHead className="min-w-52">Genres</TableHead>
             <TableHead className="text-center">Watched Time</TableHead>
             <TableHead className="text-center">Actions</TableHead>
@@ -156,6 +172,9 @@ function CompletedTable() {
                 {item.duration} min
               </TableCell>
 
+              <TableCell className="text-center">
+                <SeriesType type={item.type} />
+              </TableCell>
               <TableCell>{item.genres}</TableCell>
 
               <TableCell

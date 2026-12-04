@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -17,6 +16,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import SeriesName from "./ui/SeriesName";
+import StatusBadge from "./ui/StatusBadge";
+import SeriesType from "./ui/SeriesType";
 
 const series = [
   {
@@ -32,6 +34,7 @@ const series = [
     genres: "Anime, Adventure, Fantasy",
     progress: 33,
     description: "",
+    type: "Anime",
   },
   {
     name: "Dying for Sex",
@@ -46,6 +49,7 @@ const series = [
     genres: "Drama, Comedy, Romance",
     progress: 12,
     description: "",
+    type: "Anime",
   },
   {
     name: "The Case Study of Vanitas",
@@ -60,6 +64,7 @@ const series = [
     genres: "Anime, Fantasy, Sci-Fi",
     progress: 83,
     description: "",
+    type: "Anime",
   },
   {
     name: "Extraordinary Attorney Woo",
@@ -74,6 +79,7 @@ const series = [
     genres: "Donghua, Romance, Comedy",
     progress: 75,
     description: "",
+    type: "Anime",
   },
   {
     name: "Hell's Paradise",
@@ -88,6 +94,7 @@ const series = [
     genres: "Anime, Fantasy",
     progress: 52,
     description: "",
+    type: "Anime",
   },
   {
     name: "Noragami",
@@ -102,6 +109,7 @@ const series = [
     genres: "Anime, Comedy, Fantasy",
     progress: 48,
     description: "",
+    type: "Donghua",
   },
   {
     name: "Genie, Make a Wish",
@@ -116,6 +124,7 @@ const series = [
     genres: "Fantasy, Drama, Comedy, Romance",
     progress: 53,
     description: "",
+    type: "KDrama",
   },
   {
     name: "All of Us Are Dead",
@@ -130,6 +139,7 @@ const series = [
     genres: "Horror, Thriller",
     progress: 58,
     description: "",
+    type: "Series",
   },
   {
     name: "Goblin",
@@ -144,6 +154,7 @@ const series = [
     genres: "Fantasy, Drama, Comedy, Romance",
     progress: 68,
     description: "",
+    type: "Animation",
   },
   {
     name: "Poong, the Joseon Psychiatrist",
@@ -158,6 +169,7 @@ const series = [
     genres: "Drama, Comedy, Historical",
     progress: 72,
     description: "",
+    type: "Anime",
   },
   {
     name: "Not Others",
@@ -172,6 +184,7 @@ const series = [
     genres: "Drama, Comedy",
     progress: 41,
     description: "",
+    type: "Anime",
   },
   {
     name: "Carnival Row",
@@ -186,6 +199,7 @@ const series = [
     genres: "Mystery, Thriller",
     progress: 55,
     description: "",
+    type: "Anime",
   },
   {
     name: "Assassination Classroom",
@@ -200,6 +214,7 @@ const series = [
     genres: "Anime, Comedy, Action",
     progress: 57,
     description: "",
+    type: "Anime",
   },
   {
     name: "Secret Royal Inspector & Joy",
@@ -214,8 +229,9 @@ const series = [
     genres: "Drama, Comedy, Romance",
     progress: 43,
     description: "",
+    type: "Anime",
   },
-];
+] as const;
 
 function CurrentlyWatchingTable() {
   return (
@@ -231,6 +247,7 @@ function CurrentlyWatchingTable() {
             <TableHead className="text-center">Release Status</TableHead>
             <TableHead className="text-center">Episode Duration</TableHead>
             <TableHead className="text-center">Remaining Minutes</TableHead>
+            <TableHead className="text-center">Type</TableHead>
             <TableHead className="min-w-52">Genres</TableHead>
             <TableHead className="min-w-36">Progress</TableHead>
             <TableHead className="min-w-40">Description</TableHead>
@@ -245,23 +262,8 @@ function CurrentlyWatchingTable() {
                 {index + 1}
               </TableCell>
 
-              <TableCell
-                className={`font-medium ${
-                  item.downloaded === "Yes"
-                    ? "text-green-600"
-                    : item.downloaded === "Partially"
-                      ? "text-yellow-600"
-                      : "text-red-600"
-                }`}
-                title={
-                  item.downloaded === "Yes"
-                    ? "Downloaded"
-                    : item.downloaded === "Partially"
-                      ? "Partially Downloaded"
-                      : "Not Downloaded"
-                }
-              >
-                {item.name}
+              <TableCell>
+                <SeriesName downloaded={item.downloaded} name={item.name} />
               </TableCell>
 
               <TableCell
@@ -286,20 +288,7 @@ function CurrentlyWatchingTable() {
               </TableCell>
 
               <TableCell className="text-center">
-                <Badge
-                  variant="outline"
-                  className={
-                    item.status === "Ended"
-                      ? "border-green-500/50 bg-green-500/10 text-green-600"
-                      : item.status === "Airing"
-                        ? "border-blue-500/50 bg-blue-500/10 text-blue-600"
-                        : item.status === "Ongoing"
-                          ? "border-yellow-500/50 bg-yellow-500/10 text-yellow-600"
-                          : ""
-                  }
-                >
-                  {item.status}
-                </Badge>
+                <StatusBadge status={item.status} />
               </TableCell>
 
               <TableCell
@@ -316,12 +305,16 @@ function CurrentlyWatchingTable() {
                 {item.minutes} min
               </TableCell>
 
+              <TableCell className="text-center">
+                <SeriesType type={item.type} />
+              </TableCell>
+
               <TableCell>{item.genres}</TableCell>
 
               <TableCell>
                 <div className="flex items-center gap-2">
                   <Progress value={item.progress} className="w-20" />
-                  <span className="text-xs tabular-nums text-muted-foreground">
+                  <span className="text-muted-foreground text-xs tabular-nums">
                     {item.progress}%
                   </span>
                 </div>
