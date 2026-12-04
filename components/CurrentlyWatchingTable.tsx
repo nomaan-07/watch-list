@@ -25,6 +25,11 @@ import StatusBadge from "./ui/StatusBadge";
 async function CurrentlyWatchingTable() {
   await io();
   const series = await getCurrentlyWatchingSeries();
+
+  if (series.length === 0) {
+    return <p>There is no series to display.</p>;
+  }
+
   return (
     <div className="w-full overflow-x-auto rounded-md border">
       <Table className="min-w-350">

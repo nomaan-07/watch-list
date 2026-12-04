@@ -18,9 +18,10 @@ import FormInput from "./ui/FormInput";
 import FormSelect from "./ui/FormSelect";
 
 const releaseStatusOptions = [
-  { label: "Ended", value: "Ended" },
-  { label: "Ongoing", value: "Ongoing" },
   { label: "Airing", value: "Airing" },
+  { label: "Ongoing", value: "Ongoing" },
+  { label: "Ended", value: "Ended" },
+  { label: "Canceled", value: "Canceled" },
 ];
 
 const typeOptions = [
