@@ -1,6 +1,6 @@
 "use client";
 import {
-  CompletedSeries,
+  CompletedSeriesType,
   EpisodeSortType,
   SeriesFilterType,
   WatchedTimeSortType,
@@ -10,7 +10,7 @@ import CompletedTable from "./CompletedTable";
 import CompletedTableControls from "./CompletedTableControls";
 
 interface CompletedSeriesClientProps {
-  series: CompletedSeries[];
+  series: CompletedSeriesType[];
 }
 
 function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {

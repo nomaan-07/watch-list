@@ -22,7 +22,7 @@ export async function getCurrentlyWatchingSeries() {
         ),
     )
     .map((item) => {
-      const remaining = item.total_episodes - item.watched_episodes;
+      const remaining_episodes = item.total_episodes - item.watched_episodes;
       const progress =
         item.total_episodes > 0
           ? Math.round((item.watched_episodes / item.total_episodes) * 100)
@@ -30,8 +30,8 @@ export async function getCurrentlyWatchingSeries() {
 
       return {
         ...item,
-        remaining,
-        minutes: remaining * item.episode_duration,
+        remaining_episodes,
+        remaining_time: remaining_episodes * item.episode_duration,
         progress,
       };
     });

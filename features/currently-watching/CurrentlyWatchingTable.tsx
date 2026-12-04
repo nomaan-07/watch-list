@@ -18,18 +18,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getCurrentlyWatchingSeries } from "@/lib/queries/series";
+import { CurrentlyWatchingType } from "@/types";
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
-import { io } from "next/cache";
 
-async function CurrentlyWatchingTable() {
-  await io();
-  const series = await getCurrentlyWatchingSeries();
+interface CurrentlyWatchingTableProps {
+  series: CurrentlyWatchingType[];
+}
 
-  if (series.length === 0) {
-    return <p>There is no series to display.</p>;
-  }
-
+function CurrentlyWatchingTable({ series }: CurrentlyWatchingTableProps) {
   return (
     <div className="w-full overflow-x-auto rounded-md border">
       <Table className="min-w-350">
@@ -42,7 +38,7 @@ async function CurrentlyWatchingTable() {
             <TableHead className="text-center">Remaining</TableHead>
             <TableHead className="text-center">Release Status</TableHead>
             <TableHead className="text-center">Episode Duration</TableHead>
-            <TableHead className="text-center">Remaining Minutes</TableHead>
+            <TableHead className="text-center">Remaining Time</TableHead>
             <TableHead className="text-center">Type</TableHead>
             <TableHead className="min-w-52">Genres</TableHead>
             <TableHead className="min-w-36">Progress</TableHead>
@@ -80,7 +76,7 @@ async function CurrentlyWatchingTable() {
                 className="text-center tabular-nums"
                 title="Remaining Episodes"
               >
-                {item.remaining}
+                {item.remaining_episodes}
               </TableCell>
 
               <TableCell className="text-center">
@@ -96,16 +92,16 @@ async function CurrentlyWatchingTable() {
 
               <TableCell
                 className="text-center tabular-nums"
-                title="Remaining Minutes"
+                title="Remaining Time"
               >
-                {item.minutes} min
+                {item.remaining_time} min
               </TableCell>
 
               <TableCell className="text-center">
                 <SeriesTypeBadge type={item.type} />
               </TableCell>
 
-              <TableCell>{item.genres}</TableCell>
+              <TableCell className="capitalize">{item.genres}</TableCell>
 
               <TableCell>
                 <div className="flex items-center gap-2">

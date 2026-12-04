@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "../../components/ui/dropdown-menu";
 
+import { CompletedSeriesType } from "@/types";
 import SeriesTypeBadge from "../../components/ui/SeriesTypeBadge";
 import {
   Table,
@@ -17,10 +18,9 @@ import {
   TableHeader,
   TableRow,
 } from "../../components/ui/table";
-import { CompletedSeries } from "@/types";
 
 interface CompletedTableProps {
-  series: CompletedSeries[];
+  series: CompletedSeriesType[];
 }
 
 function CompletedTable({ series }: CompletedTableProps) {
@@ -66,7 +66,8 @@ function CompletedTable({ series }: CompletedTableProps) {
               <TableCell className="text-center">
                 <SeriesTypeBadge type={item.type} />
               </TableCell>
-              <TableCell>{item.genres}</TableCell>
+
+              <TableCell className="capitalize">{item.genres}</TableCell>
 
               <TableCell
                 className="text-center tabular-nums"
