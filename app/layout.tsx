@@ -1,4 +1,3 @@
-import Header from "@/components/Header";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
@@ -34,12 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         inter.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">
-        <div className="w-full space-y-6 px-4 py-6 sm:px-6 lg:px-8">
-          <Header />
-          <main>{children}</main>
-        </div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
