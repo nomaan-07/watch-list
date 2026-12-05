@@ -165,29 +165,31 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-end justify-between">
-        <CurrentlyWatchingTableControls
-          downloadedFilter={downloadedFilter}
-          remainingEpisodeSort={remainingEpisodeSort}
-          releaseStatusFilter={releaseStatusFilter}
-          episodeDurationSort={episodeDurationSort}
-          remainingTimeSort={remainingTimeSort}
-          typeFilter={typeFilter}
-          progressSort={progressSort}
-          hasFilter={hasFilter}
+      <CurrentlyWatchingTableControls
+        downloadedFilter={downloadedFilter}
+        remainingEpisodeSort={remainingEpisodeSort}
+        releaseStatusFilter={releaseStatusFilter}
+        episodeDurationSort={episodeDurationSort}
+        remainingTimeSort={remainingTimeSort}
+        typeFilter={typeFilter}
+        progressSort={progressSort}
+        hasFilter={hasFilter}
 
-          onDownloadedFilterChange={setDownloadedFilter}
-          onRemainingEpisodeSortChange={handleRemainingEpisodeSortChange}
-          onReleaseStatusFilterChange={setReleaseStatusFilter}
-          onEpisodeDurationSortChange={handleEpisodeDurationSortChange}
-          onRemainingTimeSortChange={handleRemainingTimeSortChange}
-          onTypeFilterChange={setTypeFilter}
-          onProgressSortChange={handleProgressSortChange}
-          onReset={resetFilters}
-        />
-        <span>{filteredSeries.length}</span>
+        onDownloadedFilterChange={setDownloadedFilter}
+        onRemainingEpisodeSortChange={handleRemainingEpisodeSortChange}
+        onReleaseStatusFilterChange={setReleaseStatusFilter}
+        onEpisodeDurationSortChange={handleEpisodeDurationSortChange}
+        onRemainingTimeSortChange={handleRemainingTimeSortChange}
+        onTypeFilterChange={setTypeFilter}
+        onProgressSortChange={handleProgressSortChange}
+        onReset={resetFilters}
+      />
+      <div className="flex items-end justify-between">
+        <SearchInput value={search} onChange={setSearch} />
+        <span className="text-muted-foreground">
+          {filteredSeries.length} series
+        </span>
       </div>
-      <SearchInput value={search} onChange={setSearch} />
       <CurrentlyWatchingTable series={filteredSeries} />
     </div>
   );

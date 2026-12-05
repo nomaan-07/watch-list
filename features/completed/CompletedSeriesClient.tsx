@@ -75,21 +75,23 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-end justify-between">
-        <CompletedTableControls
-          typeFilter={typeFilter}
-          episodeSort={episodeSort}
-          watchedTimeSort={watchedTimeSort}
-          hasFilter={hasFilter}
-          onTypeFilterChange={setTypeFilter}
-          onEpisodeSortChange={handleEpisodeSortChange}
-          onWatchedTimeSortChange={handleWatchedTimeSortChange}
-          onReset={resetFilters}
-        />
+      <CompletedTableControls
+        typeFilter={typeFilter}
+        episodeSort={episodeSort}
+        watchedTimeSort={watchedTimeSort}
+        hasFilter={hasFilter}
+        onTypeFilterChange={setTypeFilter}
+        onEpisodeSortChange={handleEpisodeSortChange}
+        onWatchedTimeSortChange={handleWatchedTimeSortChange}
+        onReset={resetFilters}
+      />
 
-        <span>{filteredSeries.length}</span>
+      <div className="flex items-end justify-between">
+        <SearchInput value={search} onChange={setSearch} />
+        <span className="text-muted-foreground">
+          {filteredSeries.length} series
+        </span>
       </div>
-      <SearchInput value={search} onChange={setSearch} />
 
       <CompletedTable series={filteredSeries} />
     </div>
