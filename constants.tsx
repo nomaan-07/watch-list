@@ -1,4 +1,17 @@
-export const typeOptions = [
+import {
+  DownloadedFilterType,
+  DownloadedType,
+  ProgressSortType,
+  ReleaseStatusFilterType,
+  ReleaseStatusType,
+  SeriesFilterType,
+  SeriesType,
+  SortAmountType,
+  SortCountType,
+  SortLengthType,
+} from "./types";
+
+export const typeOptions: SeriesType[] = [
   "anime",
   "animation",
   "series",
@@ -6,20 +19,38 @@ export const typeOptions = [
   "donghua",
 ];
 
-export const releaseStatusOptions = ["airing", "ongoing", "ended", "canceled"];
-export const downloadedOptions = ["yes", "partially", "no"];
+export const releaseStatusOptions: ReleaseStatusType[] = [
+  "airing",
+  "ongoing",
+  "ended",
+  "canceled",
+];
+export const downloadedOptions: DownloadedType[] = ["yes", "partially", "no"];
 
-export const totalEpisodesSortOptions = ["default", "fewest", "most"];
-export const watchedTimeSortOptions = ["default", "shortest", "longest"];
-export const seriesTypeFilterOptions = ["all", ...typeOptions];
+const countSortOptions: SortCountType[] = ["default", "fewest", "most"];
+const lengthSortOptions: SortLengthType[] = ["default", "shortest", "longest"];
+const amountSortOptions: SortAmountType[] = ["default", "least", "most"];
 
-export const remainingEpisodesSortOptions = ["default", "fewest", "most"];
+export const totalEpisodesSortOptions = countSortOptions;
+export const remainingEpisodesSortOptions = countSortOptions;
+export const watchedTimeSortOptions = lengthSortOptions;
+export const episodeDurationSortOptions = lengthSortOptions;
+export const remainingTimeSortOptions = amountSortOptions;
+export const progressSortOptions: ProgressSortType[] = [
+  ...amountSortOptions,
+  "completed",
+];
 
-export const releaseStatusFilterOptions = ["all", ...releaseStatusOptions];
+export const seriesTypeFilterOptions: SeriesFilterType[] = [
+  "all",
+  ...typeOptions,
+];
 
-export const episodeDurationSortOptions = ["default", "shortest", "longest"];
-
-export const remainingTimeSortOptions = ["default", "least", "most"];
-
-export const progressSortOptions = ["default", "least", "most", "completed"];
-export const downloadedFilterOptions = ["all", ...downloadedOptions];
+export const downloadedFilterOptions: DownloadedFilterType[] = [
+  "all",
+  ...downloadedOptions,
+];
+export const releaseStatusFilterOptions: ReleaseStatusFilterType[] = [
+  "all",
+  ...releaseStatusOptions,
+];

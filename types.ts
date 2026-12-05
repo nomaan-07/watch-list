@@ -1,9 +1,9 @@
 type WithAll<T> = T | "all";
 type WithDefault<T> = T | "default";
 
-type SortCount = "fewest" | "most";
-type SortAmount = "least" | "most";
-type SortLength = "shortest" | "longest";
+export type SortCountType = WithDefault<"fewest" | "most">;
+export type SortAmountType = WithDefault<"least" | "most">;
+export type SortLengthType = WithDefault<"shortest" | "longest">;
 
 export type SeriesType =
   "anime" | "animation" | "series" | "k-drama" | "donghua";
@@ -11,13 +11,14 @@ export type ReleaseStatusType = "airing" | "ongoing" | "ended" | "canceled";
 export type DownloadedType = "yes" | "partially" | "no";
 
 export type SeriesFilterType = WithAll<SeriesType>;
-export type EpisodeSortType = WithDefault<SortCount>;
-export type WatchedTimeSortType = WithDefault<SortLength>;
 export type ReleaseStatusFilterType = WithAll<ReleaseStatusType>;
-export type EpisodeDurationSortType = WithDefault<SortLength>;
-export type RemainingTimeSortType = WithDefault<SortAmount>;
-export type ProgressSortType = WithDefault<SortAmount | "completed">;
 export type DownloadedFilterType = WithAll<DownloadedType>;
+
+export type EpisodeSortType = SortCountType;
+export type WatchedTimeSortType = SortLengthType;
+export type EpisodeDurationSortType = SortLengthType;
+export type RemainingTimeSortType = SortAmountType;
+export type ProgressSortType = SortAmountType | "completed";
 
 export type CompletedSeriesType = {
   id: string;
