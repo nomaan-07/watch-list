@@ -1,3 +1,4 @@
+import { DownloadedType } from "@/types";
 import { cn } from "cn";
 
 const downloadedClasses = {
@@ -14,14 +15,18 @@ const downloadedTitles = {
 
 interface SeriesNameProps {
   name: string;
-  downloaded: "yes" | "partially" | "no";
+  downloaded: DownloadedType;
+  isCompleted: boolean;
 }
 
-function SeriesName({ name, downloaded }: SeriesNameProps) {
+function SeriesName({ name, downloaded, isCompleted }: SeriesNameProps) {
   return (
     <span
-      className={cn("font-medium capitalize", downloadedClasses[downloaded])}
-      title={downloadedTitles[downloaded]}
+      className={cn(
+        "font-medium capitalize",
+        isCompleted ? "text-gray-500" : downloadedClasses[downloaded],
+      )}
+      title={isCompleted ? "Completed" : downloadedTitles[downloaded]}
     >
       {name}
     </span>

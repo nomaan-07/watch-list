@@ -9,6 +9,7 @@ async function CurrentlyWatchingServer() {
   if (series.length === 0) {
     return <p>There is no series to display.</p>;
   }
+
   return <CurrentlyWatchingClient series={series} />;
 }
 

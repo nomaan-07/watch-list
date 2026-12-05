@@ -37,19 +37,29 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
   const [typeFilter, setTypeFilter] = useState<SeriesFilterType>("all");
   const [progressSort, setProgressSort] = useState<ProgressSortType>("default");
 
-  let filteredSeries = [...series];
+  let filteredSeries = [...series].sort((a, b) => {
+    const aComplete = a.watched_episodes === a.total_episodes;
+    const bComplete = b.watched_episodes === b.total_episodes;
+    return Number(aComplete) - Number(bComplete);
+  });
 
-  if (downloadedFilter !== "all")
+  if (downloadedFilter !== "all") {
     filteredSeries = filteredSeries.filter(
-      (item) => item.downloaded === downloadedFilter,
+      (item) =>
+        item.downloaded === downloadedFilter &&
+        item.total_episodes !== item.watched_episodes,
     );
+  }
 
-  if (remainingEpisodeSort !== "default")
-    filteredSeries = filteredSeries.sort((a, b) =>
-      remainingEpisodeSort === "fewest"
-        ? a.remaining_episodes - b.remaining_episodes
-        : b.remaining_episodes - a.remaining_episodes,
-    );
+  if (remainingEpisodeSort !== "default") {
+    filteredSeries = filteredSeries
+      .filter((item) => item.total_episodes !== item.watched_episodes)
+      .sort((a, b) =>
+        remainingEpisodeSort === "fewest"
+          ? a.remaining_episodes - b.remaining_episodes
+          : b.remaining_episodes - a.remaining_episodes,
+      );
+  }
 
   if (releaseStatusFilter !== "all" && releaseStatusFilter !== "completed") {
     filteredSeries = filteredSeries.filter(
@@ -66,28 +76,34 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
   }
 
   if (episodeDurationSort !== "default")
-    filteredSeries = filteredSeries.sort((a, b) =>
-      episodeDurationSort === "shortest"
-        ? a.episode_duration - b.episode_duration
-        : b.episode_duration - a.episode_duration,
-    );
+    filteredSeries = filteredSeries
+      .filter((item) => item.total_episodes !== item.watched_episodes)
+      .sort((a, b) =>
+        episodeDurationSort === "shortest"
+          ? a.episode_duration - b.episode_duration
+          : b.episode_duration - a.episode_duration,
+      );
 
   if (remainingTimeSort !== "default")
-    filteredSeries = filteredSeries.sort((a, b) =>
-      remainingTimeSort === "least"
-        ? a.remaining_time - b.remaining_time
-        : b.remaining_time - a.remaining_time,
-    );
+    filteredSeries = filteredSeries
+      .filter((item) => item.total_episodes !== item.watched_episodes)
+      .sort((a, b) =>
+        remainingTimeSort === "least"
+          ? a.remaining_time - b.remaining_time
+          : b.remaining_time - a.remaining_time,
+      );
 
   if (typeFilter !== "all")
     filteredSeries = filteredSeries.filter((item) => item.type === typeFilter);
 
   if (progressSort !== "default")
-    filteredSeries = filteredSeries.sort((a, b) =>
-      progressSort === "least"
-        ? a.progress - b.progress
-        : b.progress - a.progress,
-    );
+    filteredSeries = filteredSeries
+      .filter((item) => item.total_episodes !== item.watched_episodes)
+      .sort((a, b) =>
+        progressSort === "least"
+          ? a.progress - b.progress
+          : b.progress - a.progress,
+      );
 
   const hasFilter =
     downloadedFilter !== "all" ||
@@ -98,7 +114,35 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
     typeFilter !== "all" ||
     progressSort !== "default";
 
-  function onReset() {
+  function handleRemainingEpisodeSortChange(value: EpisodeSortType) {
+    setRemainingEpisodeSort(value);
+    setEpisodeDurationSort("default");
+    setRemainingTimeSort("default");
+    setProgressSort("default");
+  }
+
+  function handleEpisodeDurationSortChange(value: EpisodeDurationSortType) {
+    setEpisodeDurationSort(value);
+    setRemainingEpisodeSort("default");
+    setRemainingTimeSort("default");
+    setProgressSort("default");
+  }
+
+  function handleRemainingTimeSortChange(value: RemainingTimeSortType) {
+    setRemainingTimeSort(value);
+    setRemainingEpisodeSort("default");
+    setEpisodeDurationSort("default");
+    setProgressSort("default");
+  }
+
+  function handleProgressSortChange(value: ProgressSortType) {
+    setProgressSort(value);
+    setRemainingEpisodeSort("default");
+    setEpisodeDurationSort("default");
+    setRemainingTimeSort("default");
+  }
+
+  function resetFilters() {
     setDownloadedFilter("all");
     setRemainingEpisodeSort("default");
     setReleaseStatusFilter("all");
@@ -121,28 +165,14 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
           progressSort={progressSort}
           hasFilter={hasFilter}
 
-          onDownloadedFilterChange={(value) => {
-            setDownloadedFilter(value);
-          }}
-          onRemainingEpisodeSortChange={(value) => {
-            setRemainingEpisodeSort(value);
-          }}
-          onReleaseStatusFilterChange={(value) => {
-            setReleaseStatusFilter(value);
-          }}
-          onEpisodeDurationSortChange={(value) => {
-            setEpisodeDurationSort(value);
-          }}
-          onRemainingTimeSortChange={(value) => {
-            setRemainingTimeSort(value);
-          }}
-          onTypeFilterChange={(value) => {
-            setTypeFilter(value);
-          }}
-          onProgressSortChange={(value) => {
-            setProgressSort(value);
-          }}
-          onReset={onReset}
+          onDownloadedFilterChange={setDownloadedFilter}
+          onRemainingEpisodeSortChange={handleRemainingEpisodeSortChange}
+          onReleaseStatusFilterChange={setReleaseStatusFilter}
+          onEpisodeDurationSortChange={handleEpisodeDurationSortChange}
+          onRemainingTimeSortChange={handleRemainingTimeSortChange}
+          onTypeFilterChange={setTypeFilter}
+          onProgressSortChange={handleProgressSortChange}
+          onReset={resetFilters}
         />
         <span>{filteredSeries.length}</span>
       </div>

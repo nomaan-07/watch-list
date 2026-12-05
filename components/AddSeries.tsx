@@ -12,16 +12,15 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  downloadedOptions,
+  releaseStatusOptions,
+  typeOptions,
+} from "@/constants";
 import { addSeries } from "@/lib/actions/series";
 import { useRouter } from "next/navigation";
 import FormInput from "./ui/FormInput";
 import FormSelect from "./ui/FormSelect";
-
-const releaseStatusOptions = ["airing", "ongoing", "ended", "canceled"];
-
-const typeOptions = ["anime", "animation", "series", "k-drama", "donghua"];
-
-const downloadedOptions = ["yes", "partially", "no"];
 
 function AddSeries() {
   const router = useRouter();
@@ -50,6 +49,7 @@ function AddSeries() {
     const totalEpisodes = Number(formData.get("total_episodes"));
     const watchedEpisodes = Number(formData.get("watched_episodes") || 0);
     const episodeDuration = Number(formData.get("episode_duration"));
+    const finishedDate = (formData.get("finished_date") as string) || null;
 
     const missingFields: string[] = [];
 
@@ -76,6 +76,15 @@ function AddSeries() {
       return;
     }
 
+    if (
+      !finishedDate &&
+      totalEpisodes === watchedEpisodes &&
+      releaseStatus === "ended"
+    ) {
+      setError("Please enter the finished date.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -90,7 +99,7 @@ function AddSeries() {
         genres: formData.get("genres") as string,
         description: (formData.get("description") as string) || null,
         downloaded,
-        finished_date: (formData.get("finished_date") as string) || null,
+        finished_date: finishedDate,
       });
       router.refresh();
       form.reset();
@@ -187,7 +196,7 @@ function AddSeries() {
             />
 
             {error && (
-              <p className="text-destructive text-sm capitalize" role="alert">
+              <p className="text-destructive text-sm" role="alert">
                 {error}
               </p>
             )}

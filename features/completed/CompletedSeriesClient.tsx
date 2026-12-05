@@ -38,6 +38,16 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
         : b.watched_time_minutes - a.watched_time_minutes,
     );
 
+  function handleEpisodeSortChange(value: EpisodeSortType) {
+    setEpisodeSort(value);
+    if (value !== "default") setWatchedTimeSort("default");
+  }
+
+  function handleWatchedTimeSortChange(value: WatchedTimeSortType) {
+    setWatchedTimeSort(value);
+    if (value !== "default") setEpisodeSort("default");
+  }
+
   const hasFilter =
     typeFilter !== "all" ||
     episodeSort !== "default" ||
@@ -58,14 +68,8 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
           watchedTimeSort={watchedTimeSort}
           hasFilter={hasFilter}
           onTypeFilterChange={setTypeFilter}
-          onEpisodeSortChange={(value) => {
-            setEpisodeSort(value);
-            if (value !== "default") setWatchedTimeSort("default");
-          }}
-          onWatchedTimeSortChange={(value) => {
-            setWatchedTimeSort(value);
-            if (value !== "default") setEpisodeSort("default");
-          }}
+          onEpisodeSortChange={handleEpisodeSortChange}
+          onWatchedTimeSortChange={handleWatchedTimeSortChange}
           onReset={resetFilters}
         />
 

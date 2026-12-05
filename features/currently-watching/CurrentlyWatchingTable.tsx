@@ -26,6 +26,10 @@ interface CurrentlyWatchingTableProps {
 }
 
 function CurrentlyWatchingTable({ series }: CurrentlyWatchingTableProps) {
+  if (series.length === 0) {
+    return <p>There is no series to display.</p>;
+  }
+
   return (
     <div className="w-full overflow-x-auto rounded-md border">
       <Table className="min-w-350">
@@ -55,7 +59,11 @@ function CurrentlyWatchingTable({ series }: CurrentlyWatchingTableProps) {
               </TableCell>
 
               <TableCell>
-                <SeriesName downloaded={item.downloaded} name={item.name} />
+                <SeriesName
+                  downloaded={item.downloaded}
+                  name={item.name}
+                  isCompleted={item.total_episodes === item.watched_episodes}
+                />
               </TableCell>
 
               <TableCell
