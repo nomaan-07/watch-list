@@ -61,17 +61,9 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
       );
   }
 
-  if (releaseStatusFilter !== "all" && releaseStatusFilter !== "completed") {
+  if (releaseStatusFilter !== "all") {
     filteredSeries = filteredSeries.filter(
       (item) => item.release_status === releaseStatusFilter,
-    );
-  }
-
-  if (releaseStatusFilter === "completed") {
-    filteredSeries = filteredSeries.filter(
-      (item) =>
-        item.release_status === "ongoing" &&
-        item.total_episodes === item.watched_episodes,
     );
   }
 
@@ -96,7 +88,7 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
   if (typeFilter !== "all")
     filteredSeries = filteredSeries.filter((item) => item.type === typeFilter);
 
-  if (progressSort !== "default")
+  if (progressSort !== "default" && progressSort !== "completed")
     filteredSeries = filteredSeries
       .filter((item) => item.total_episodes !== item.watched_episodes)
       .sort((a, b) =>
@@ -104,6 +96,10 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
           ? a.progress - b.progress
           : b.progress - a.progress,
       );
+  else if (progressSort === "completed")
+    filteredSeries = filteredSeries.filter(
+      (item) => item.total_episodes === item.watched_episodes,
+    );
 
   const hasFilter =
     downloadedFilter !== "all" ||

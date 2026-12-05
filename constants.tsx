@@ -15,15 +15,11 @@ export const seriesTypeFilterOptions = ["all", ...typeOptions];
 
 export const remainingEpisodesSortOptions = ["default", "fewest", "most"];
 
-export const releaseStatusFilterOptions = [
-  "all",
-  ...releaseStatusOptions,
-  "completed",
-];
+export const releaseStatusFilterOptions = ["all", ...releaseStatusOptions];
 
 export const episodeDurationSortOptions = ["default", "shortest", "longest"];
 
 export const remainingTimeSortOptions = ["default", "least", "most"];
 
-export const progressSortOptions = ["default", "least", "most"];
+export const progressSortOptions = ["default", "least", "most", "completed"];
 export const downloadedFilterOptions = ["all", ...downloadedOptions];
