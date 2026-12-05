@@ -53,15 +53,9 @@ export async function getCompletedSeries() {
   return (data ?? [])
     .filter((item) => item.total_episodes === item.watched_episodes)
     .map((item) => {
-      const totalMinutesWatched = item.watched_episodes * item.episode_duration;
-      const hours = Math.floor(totalMinutesWatched / 60);
-      const minutes = totalMinutesWatched % 60;
-      const watchedTime = minutes > 0 ? `${hours}h ${minutes}m` : `${hours}h`;
-
       return {
         ...item,
-        watched_time: watchedTime,
-        watched_time_minutes: totalMinutesWatched,
+        watched_time: item.watched_episodes * item.episode_duration,
       };
     });
 }

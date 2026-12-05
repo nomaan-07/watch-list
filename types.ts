@@ -28,8 +28,7 @@ export type CompletedSeriesType = {
   episode_duration: number;
   type: SeriesType;
   genres: string;
-  watched_time: string;
-  watched_time_minutes: number;
+  watched_time: number;
 };
 
 export type CurrentlyWatchingType = {

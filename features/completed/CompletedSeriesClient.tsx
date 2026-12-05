@@ -34,8 +34,8 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
   if (watchedTimeSort !== "default")
     filteredSeries = filteredSeries.sort((a, b) =>
       watchedTimeSort === "shortest"
-        ? a.watched_time_minutes - b.watched_time_minutes
-        : b.watched_time_minutes - a.watched_time_minutes,
+        ? a.watched_time - b.watched_time
+        : b.watched_time - a.watched_time,
     );
 
   function handleEpisodeSortChange(value: EpisodeSortType) {

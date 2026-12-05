@@ -18,6 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { formatDuration } from "@/helpers";
 import { CurrentlyWatchingType } from "@/types";
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
@@ -102,7 +103,7 @@ function CurrentlyWatchingTable({ series }: CurrentlyWatchingTableProps) {
                 className="text-center tabular-nums"
                 title="Remaining Time"
               >
-                {item.remaining_time} min
+                {formatDuration(item.remaining_time)}
               </TableCell>
 
               <TableCell className="text-center">

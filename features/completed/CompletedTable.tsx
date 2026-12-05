@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "../../components/ui/dropdown-menu";
 
+import { formatDuration } from "@/helpers";
 import { CompletedSeriesType } from "@/types";
 import SeriesTypeBadge from "../../components/ui/SeriesTypeBadge";
 import {
@@ -76,7 +77,7 @@ function CompletedTable({ series }: CompletedTableProps) {
                 className="text-center tabular-nums"
                 title="Watched Time"
               >
-                {item.watched_time}
+                {formatDuration(item.watched_time)}
               </TableCell>
 
               <TableCell>
