@@ -1,5 +1,6 @@
 "use client";
 
+import SearchInput from "@/components/ui/SearchInput";
 import {
   CurrentlyWatchingType,
   DownloadedFilterType,
@@ -36,6 +37,7 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
 
   const [typeFilter, setTypeFilter] = useState<SeriesFilterType>("all");
   const [progressSort, setProgressSort] = useState<ProgressSortType>("default");
+  const [search, setSearch] = useState("");
 
   let filteredSeries = [...series].sort((a, b) => {
     const aComplete = a.watched_episodes === a.total_episodes;
@@ -67,7 +69,7 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
     );
   }
 
-  if (episodeDurationSort !== "default")
+  if (episodeDurationSort !== "default") {
     filteredSeries = filteredSeries
       .filter((item) => item.total_episodes !== item.watched_episodes)
       .sort((a, b) =>
@@ -75,8 +77,9 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
           ? a.episode_duration - b.episode_duration
           : b.episode_duration - a.episode_duration,
       );
+  }
 
-  if (remainingTimeSort !== "default")
+  if (remainingTimeSort !== "default") {
     filteredSeries = filteredSeries
       .filter((item) => item.total_episodes !== item.watched_episodes)
       .sort((a, b) =>
@@ -84,11 +87,13 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
           ? a.remaining_time - b.remaining_time
           : b.remaining_time - a.remaining_time,
       );
+  }
 
-  if (typeFilter !== "all")
+  if (typeFilter !== "all") {
     filteredSeries = filteredSeries.filter((item) => item.type === typeFilter);
+  }
 
-  if (progressSort !== "default" && progressSort !== "completed")
+  if (progressSort !== "default" && progressSort !== "completed") {
     filteredSeries = filteredSeries
       .filter((item) => item.total_episodes !== item.watched_episodes)
       .sort((a, b) =>
@@ -96,10 +101,18 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
           ? a.progress - b.progress
           : b.progress - a.progress,
       );
-  else if (progressSort === "completed")
+  } else if (progressSort === "completed") {
     filteredSeries = filteredSeries.filter(
       (item) => item.total_episodes === item.watched_episodes,
     );
+  }
+
+  if (search.trim() !== "") {
+    const q = search.trim().toLowerCase();
+    filteredSeries = filteredSeries.filter((item) =>
+      item.name.toLowerCase().includes(q),
+    );
+  }
 
   const hasFilter =
     downloadedFilter !== "all" ||
@@ -108,7 +121,8 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
     episodeDurationSort !== "default" ||
     remainingTimeSort !== "default" ||
     typeFilter !== "all" ||
-    progressSort !== "default";
+    progressSort !== "default" ||
+    search.trim() !== "";
 
   function handleRemainingEpisodeSortChange(value: EpisodeSortType) {
     setRemainingEpisodeSort(value);
@@ -146,6 +160,7 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
     setRemainingTimeSort("default");
     setTypeFilter("all");
     setProgressSort("default");
+    setSearch("");
   }
 
   return (
@@ -172,6 +187,7 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
         />
         <span>{filteredSeries.length}</span>
       </div>
+      <SearchInput value={search} onChange={setSearch} />
       <CurrentlyWatchingTable series={filteredSeries} />
     </div>
   );

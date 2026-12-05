@@ -1,4 +1,5 @@
 "use client";
+import SearchInput from "@/components/ui/SearchInput";
 import {
   CompletedSeriesType,
   EpisodeSortType,
@@ -18,25 +19,36 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
   const [episodeSort, setEpisodeSort] = useState<EpisodeSortType>("default");
   const [watchedTimeSort, setWatchedTimeSort] =
     useState<WatchedTimeSortType>("default");
+  const [search, setSearch] = useState("");
 
   let filteredSeries = [...series];
 
-  if (typeFilter !== "all")
+  if (typeFilter !== "all") {
     filteredSeries = filteredSeries.filter((item) => item.type === typeFilter);
+  }
 
-  if (episodeSort !== "default")
+  if (episodeSort !== "default") {
     filteredSeries = filteredSeries.sort((a, b) =>
       episodeSort === "fewest"
         ? a.total_episodes - b.total_episodes
         : b.total_episodes - a.total_episodes,
     );
+  }
 
-  if (watchedTimeSort !== "default")
+  if (watchedTimeSort !== "default") {
     filteredSeries = filteredSeries.sort((a, b) =>
       watchedTimeSort === "shortest"
         ? a.watched_time - b.watched_time
         : b.watched_time - a.watched_time,
     );
+  }
+
+  if (search.trim() !== "") {
+    const q = search.trim().toLowerCase();
+    filteredSeries = filteredSeries.filter((item) =>
+      item.name.toLowerCase().includes(q),
+    );
+  }
 
   function handleEpisodeSortChange(value: EpisodeSortType) {
     setEpisodeSort(value);
@@ -51,12 +63,14 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
   const hasFilter =
     typeFilter !== "all" ||
     episodeSort !== "default" ||
-    watchedTimeSort !== "default";
+    watchedTimeSort !== "default" ||
+    search.trim() !== "";
 
   function resetFilters() {
     setTypeFilter("all");
     setEpisodeSort("default");
     setWatchedTimeSort("default");
+    setSearch("");
   }
 
   return (
@@ -75,6 +89,8 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
 
         <span>{filteredSeries.length}</span>
       </div>
+      <SearchInput value={search} onChange={setSearch} />
+
       <CompletedTable series={filteredSeries} />
     </div>
   );
