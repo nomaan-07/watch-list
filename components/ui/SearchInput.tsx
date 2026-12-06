@@ -8,7 +8,7 @@ interface SearchInputProps {
 
 function SearchInput({ value, onChange }: SearchInputProps) {
   return (
-    <div className="relative w-90">
+    <div className="relative w-52 sm:w-90">
       <SearchIcon className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
 
       <Input
@@ -16,7 +16,7 @@ function SearchInput({ value, onChange }: SearchInputProps) {
         className="px-9"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search by series name..."
+        placeholder="Search by name..."
       />
 
       {value && (
