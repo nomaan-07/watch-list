@@ -1,22 +1,18 @@
 import { createClient } from "@/lib/supabase/client";
-
-type NewSeries = {
-  name: string;
-  total_episodes: number;
-  watched_episodes: number;
-  release_status: string;
-  episode_duration: number;
-  type: string;
-  genres: string;
-  description: string | null;
-  downloaded: string;
-  finished_date: string | null;
-};
+import { NewSeries } from "@/types";
 
 export async function addSeries(series: NewSeries) {
   const supabase = createClient();
 
   const { error } = await supabase.from("series").insert(series);
+
+  if (error) throw error;
+}
+
+export async function deleteSeries(id: string) {
+  const supabase = createClient();
+
+  const { error } = await supabase.from("series").delete().eq("id", id);
 
   if (error) throw error;
 }

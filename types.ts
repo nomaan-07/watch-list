@@ -20,6 +20,19 @@ export type EpisodeDurationSortType = SortLengthType;
 export type RemainingTimeSortType = SortAmountType;
 export type ProgressSortType = SortAmountType | "completed";
 
+export type NewSeries = {
+  name: string;
+  total_episodes: number;
+  watched_episodes: number;
+  release_status: string;
+  episode_duration: number;
+  type: string;
+  genres: string;
+  description: string | null;
+  downloaded: string;
+  finished_date: string | null;
+};
+
 export type CompletedSeriesType = {
   id: string;
   name: string;
@@ -41,7 +54,7 @@ export type CurrentlyWatchingType = {
   type: SeriesType;
   genres: string;
   downloaded: DownloadedType;
-  description: string;
+  description: string | null;
   remaining_episodes: number;
   remaining_time: number;
   progress: number;

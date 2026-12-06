@@ -1,13 +1,4 @@
-import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
-
+import SeriesActions from "@/components/SeriesActions";
 import { formatDuration } from "@/helpers";
 import { CompletedSeriesType } from "@/types";
 import SeriesTypeBadge from "../../components/ui/SeriesTypeBadge";
@@ -81,27 +72,7 @@ function CompletedTable({ series }: CompletedTableProps) {
               </TableCell>
 
               <TableCell>
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button size="icon-sm" variant="ghost">
-                        <EllipsisVerticalIcon />
-                      </Button>
-                    }
-                  />
-                  <DropdownMenuContent>
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem>
-                        <PencilIcon />
-                        Edit
-                      </DropdownMenuItem>
-                      <DropdownMenuItem variant="destructive">
-                        <Trash2Icon />
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <SeriesActions id={item.id} name={item.name} />
               </TableCell>
             </TableRow>
           ))}

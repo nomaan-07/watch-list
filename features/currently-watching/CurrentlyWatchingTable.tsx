@@ -1,11 +1,4 @@
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import SeriesActions from "@/components/SeriesActions";
 import { Progress } from "@/components/ui/progress";
 import SeriesName from "@/components/ui/SeriesName";
 import SeriesTypeBadge from "@/components/ui/SeriesTypeBadge";
@@ -20,7 +13,6 @@ import {
 } from "@/components/ui/table";
 import { formatDuration } from "@/helpers";
 import { CurrentlyWatchingType } from "@/types";
-import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 
 interface CurrentlyWatchingTableProps {
   series: CurrentlyWatchingType[];
@@ -126,27 +118,7 @@ function CurrentlyWatchingTable({ series }: CurrentlyWatchingTableProps) {
               </TableCell>
 
               <TableCell>
-                <DropdownMenu>
-                  <DropdownMenuTrigger
-                    render={
-                      <Button size="icon-sm" variant="ghost">
-                        <EllipsisVerticalIcon />
-                      </Button>
-                    }
-                  />
-                  <DropdownMenuContent>
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem>
-                        <PencilIcon />
-                        Edit
-                      </DropdownMenuItem>
-                      <DropdownMenuItem variant="destructive">
-                        <Trash2Icon />
-                        Delete
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <SeriesActions id={item.id} name={item.name} />
               </TableCell>
             </TableRow>
           ))}
