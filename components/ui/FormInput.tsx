@@ -10,6 +10,7 @@ interface FormInputProps {
   min?: number;
   placeholder?: string;
   textarea?: boolean;
+  defaultValue?: string | number;
 }
 
 function FormInput({
@@ -20,12 +21,18 @@ function FormInput({
   min,
   placeholder,
   textarea = false,
+  defaultValue,
 }: FormInputProps) {
   return (
     <div className="grid gap-3">
       <Label htmlFor={name}>{label}</Label>
       {textarea ? (
-        <Textarea id={name} name={name} placeholder={placeholder} />
+        <Textarea
+          id={name}
+          name={name}
+          placeholder={placeholder}
+          defaultValue={defaultValue}
+        />
       ) : (
         <Input
           id={name}
@@ -34,6 +41,7 @@ function FormInput({
           type={type}
           min={min}
           placeholder={placeholder}
+          defaultValue={defaultValue}
         />
       )}
     </div>

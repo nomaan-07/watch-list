@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/client";
-import { NewSeries } from "@/types";
+import { SeriesFormValues } from "@/types";
 
-export async function addSeries(series: NewSeries) {
+export async function addSeries(series: SeriesFormValues) {
   const supabase = createClient();
 
   const { error } = await supabase.from("series").insert(series);
