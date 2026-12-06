@@ -20,42 +20,35 @@ export type EpisodeDurationSortType = SortLengthType;
 export type RemainingTimeSortType = SortAmountType;
 export type ProgressSortType = SortAmountType | "completed";
 
-export type SeriesFormValues = {
+type BaseSeriesType = {
   name: string;
   total_episodes: number;
   watched_episodes: number;
-  release_status: string;
   episode_duration: number;
-  type: string;
   genres: string;
+};
+
+export type SeriesFormValues = BaseSeriesType & {
+  release_status: string;
   description: string | null;
   finished_date: string | null;
   downloaded: string;
+  type: string;
 };
 
-export type CompletedSeriesType = {
+export type CompletedSeriesType = BaseSeriesType & {
   id: string;
-  name: string;
-  total_episodes: number;
-  watched_episodes: number;
-  episode_duration: number;
-  type: SeriesType;
-  genres: string;
   watched_time: number;
+  type: SeriesType;
 };
 
-export type CurrentlyWatchingType = {
+export type CurrentlyWatchingType = BaseSeriesType & {
   id: string;
-  name: string;
-  total_episodes: number;
-  watched_episodes: number;
   release_status: ReleaseStatusType;
-  episode_duration: number;
-  type: SeriesType;
-  genres: string;
   downloaded: DownloadedType;
   description: string | null;
   remaining_episodes: number;
   remaining_time: number;
   progress: number;
+  type: SeriesType;
 };
