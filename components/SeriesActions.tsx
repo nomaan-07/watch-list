@@ -3,6 +3,7 @@
 import { EllipsisVerticalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 import DeleteSeries from "./DeleteSeries";
+import EditSeries from "./EditSeries";
 import { Button } from "./ui/button";
 import {
   DropdownMenu,
@@ -19,6 +20,7 @@ interface SeriesActionsProps {
 
 function SeriesActions({ id, name }: SeriesActionsProps) {
   const [open, setOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
 
   return (
     <>
@@ -32,7 +34,7 @@ function SeriesActions({ id, name }: SeriesActionsProps) {
         />
         <DropdownMenuContent>
           <DropdownMenuGroup>
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setEditOpen(true)}>
               <PencilIcon />
               Edit
             </DropdownMenuItem>
@@ -48,6 +50,7 @@ function SeriesActions({ id, name }: SeriesActionsProps) {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
+      <EditSeries id={id} open={editOpen} onOpenChange={setEditOpen} />
       <DeleteSeries id={id} name={name} open={open} onOpenChange={setOpen} />
     </>
   );
