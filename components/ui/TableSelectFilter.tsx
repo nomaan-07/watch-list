@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Label } from "./label";
 import {
   Select,
@@ -27,7 +28,14 @@ function TableSelectFilter({
         value={value}
         onValueChange={(value) => onValueChange(value ?? "")}
       >
-        <SelectTrigger className="w-44">
+        <SelectTrigger
+          className={cn(
+            "w-44",
+            value !== "all" &&
+              value !== "default" &&
+              "border-foreground/30 bg-muted/50",
+          )}
+        >
           <SelectValue className="capitalize">{value}</SelectValue>
         </SelectTrigger>
 
