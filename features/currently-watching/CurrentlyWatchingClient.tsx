@@ -1,5 +1,6 @@
 "use client";
 
+import RandomSeriesPicker from "@/components/ui/RandomSeriesPicker";
 import SearchInput from "@/components/ui/SearchInput";
 import {
   CurrentlyWatchingType,
@@ -190,6 +191,7 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
           {filteredSeries.length} series
         </span>
       </div>
+      <RandomSeriesPicker series={filteredSeries} />
       <CurrentlyWatchingTable series={filteredSeries} />
     </div>
   );
