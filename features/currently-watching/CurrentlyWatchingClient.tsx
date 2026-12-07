@@ -1,7 +1,7 @@
 "use client";
 
 import RandomSeriesPicker from "@/components/ui/RandomSeriesPicker";
-import SearchInput from "@/components/ui/SearchInput";
+import SeriesSearchBar from "@/components/ui/SeriesSearchBar";
 import {
   CurrentlyWatchingType,
   DownloadedFilterType,
@@ -185,12 +185,11 @@ function CurrentlyWatchingClient({ series }: CurrentlyWatchingClientProps) {
         onProgressSortChange={handleProgressSortChange}
         onReset={resetFilters}
       />
-      <div className="flex items-end justify-between">
-        <SearchInput value={search} onChange={setSearch} />
-        <span className="text-muted-foreground">
-          {filteredSeries.length} series
-        </span>
-      </div>
+      <SeriesSearchBar
+        search={search}
+        onSearchChange={setSearch}
+        count={filteredSeries.length}
+      />
       <RandomSeriesPicker series={filteredSeries} />
       <CurrentlyWatchingTable series={filteredSeries} />
     </div>

@@ -1,5 +1,5 @@
 "use client";
-import SearchInput from "@/components/ui/SearchInput";
+import SeriesSearchBar from "@/components/ui/SeriesSearchBar";
 import {
   CompletedSeriesType,
   EpisodeSortType,
@@ -86,12 +86,11 @@ function CompletedSeriesClient({ series }: CompletedSeriesClientProps) {
         onReset={resetFilters}
       />
 
-      <div className="flex items-end justify-between">
-        <SearchInput value={search} onChange={setSearch} />
-        <span className="text-muted-foreground">
-          {filteredSeries.length} series
-        </span>
-      </div>
+      <SeriesSearchBar
+        search={search}
+        onSearchChange={setSearch}
+        count={filteredSeries.length}
+      />
 
       <CompletedTable series={filteredSeries} />
     </div>
