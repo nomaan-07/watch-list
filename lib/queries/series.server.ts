@@ -59,3 +59,16 @@ export async function getCompletedSeries() {
       };
     });
 }
+
+export async function getAllSeriesForStats() {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("series")
+    .select(
+      "total_episodes, watched_episodes, type, release_status, downloaded, episode_duration",
+    );
+
+  if (error) throw error;
+  return data ?? [];
+}

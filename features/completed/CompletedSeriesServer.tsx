@@ -1,4 +1,4 @@
-import { getCompletedSeries } from "@/lib/queries/series";
+import { getCompletedSeries } from "@/lib/queries/series.server";
 import { io } from "next/cache";
 import CompletedSeriesClient from "./CompletedSeriesClient";
 

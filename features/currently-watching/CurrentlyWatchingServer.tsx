@@ -1,4 +1,4 @@
-import { getCurrentlyWatchingSeries } from "@/lib/queries/series";
+import { getCurrentlyWatchingSeries } from "@/lib/queries/series.server";
 import { io } from "next/cache";
 import CurrentlyWatchingClient from "./CurrentlyWatchingClient";
 

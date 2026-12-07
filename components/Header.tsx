@@ -11,6 +11,7 @@ function Header() {
         <nav className="bg-muted flex items-center gap-1 rounded-full p-1 max-sm:order-2">
           <NavLink type="watching" />
           <NavLink type="completed" />
+          <NavLink type="stats" />
         </nav>
 
         <div className="flex items-center gap-2 max-sm:order-1 max-sm:w-full max-sm:justify-end">
